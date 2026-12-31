@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kit Check</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Camera gear out, camera gear home, and what each shoot really paid.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kit Check">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#1a1016">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+@font-face{font-family:Schibsted;src:url(font.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#1a1016);--soft:light-dark(#f7f0f3,#2a1b24);--line:light-dark(#eadde3,#40303a);
+ --ink:light-dark(#24121b,#fbeff4);--dim:light-dark(#75606b,#bba5b0);
+ --rani:light-dark(#b50f55,#ff7dac);--on:light-dark(#fff,#2b0615);--gold:#ffb92e;--ongold:#2e1a00}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.4 Schibsted,-apple-system,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 170px)}
+h1{font-size:38px;line-height:1.05;font-weight:800;letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}
+h2{font-size:15px;font-weight:600;color:var(--dim);margin:30px 0 4px}
+p{margin:0}.dim{color:var(--dim)}.small{font-size:15px}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+:focus-visible{outline:3px solid var(--rani);outline-offset:2px;border-radius:8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.top>h1{padding-top:3px}
+.link{color:var(--rani);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.main{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:0 18px;border-radius:16px;background:var(--rani);color:var(--on);font-weight:700;font-size:18px;text-align:center}
+.main.quiet{background:var(--gold);color:var(--ongold)}.main.soft{background:var(--soft);color:var(--ink)}
+.add{width:48px;height:48px;border-radius:50%;background:var(--rani);color:var(--on);display:grid;place-items:center;flex:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line)}li:first-child{border-top:0}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 0}
+.row>.grow{flex:1}.row b{font-weight:600;display:block;overflow-wrap:anywhere}
+.row .end{flex:none;text-align:right}
+.tick{width:30px;height:30px;border-radius:50%;border:2px solid var(--dim);flex:none;display:grid;place-items:center;color:transparent}
+.on .tick{background:var(--rani);border-color:var(--rani);color:var(--on)}
+.part .tick{border-color:var(--rani);color:var(--rani)}
+.step{display:flex;align-items:center;flex:none;background:var(--soft);border-radius:12px}
+.step button{width:44px;height:44px;display:grid;place-items:center}.step span{min-width:38px;text-align:center;font-weight:600}
+.pick{display:flex;align-items:center;gap:12px;flex:1;min-height:58px;padding:9px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:4px 20px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.wrap{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--soft);font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:7px}
+.chip.on{background:var(--ink);color:var(--bg)}.chip.miss::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.field{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--soft);padding:0 16px;font-size:17px;appearance:none;-webkit-appearance:none}
+.field::placeholder{color:var(--dim);opacity:1}
+.quick{position:relative}.quick .field{padding-right:80px}.quick button{position:absolute;right:4px;top:4px;height:44px;padding:0 14px;color:var(--rani);font-weight:700}
+.gold{background:var(--gold);color:var(--ongold);border-radius:20px;padding:14px 18px 6px;margin-bottom:18px}
+.gold h2{color:inherit;margin:0;font-size:20px;font-weight:800}.gold li{border-color:#0002}
+.gold .btn{background:var(--ongold);color:var(--gold);min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;flex:none}
+.now{display:block;width:100%;background:var(--rani);color:var(--on);border-radius:20px;padding:18px;margin-bottom:12px}
+.now strong{display:block;font-size:24px;line-height:1.15;font-weight:800;margin-bottom:14px;overflow-wrap:anywhere}
+.bar{display:flex;gap:3px;height:14px}.bar i{border-radius:4px;overflow:hidden;background:color-mix(in srgb,currentColor 24%,transparent);flex:1}
+.bar i::before{content:"";display:block;height:100%;width:var(--w);background:currentColor;transition:width .2s}
+.count{font-size:20px;font-weight:700;margin:0 0 10px}.prog{color:var(--rani);margin-bottom:8px}
+.foot{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px calc(env(safe-area-inset-bottom) + 12px);z-index:2}
+.foot>div{max-width:580px;margin:auto;display:flex;gap:10px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav div{display:flex;max-width:620px;margin:auto}
+nav a{flex:1;display:grid;justify-items:center;gap:3px;padding:9px 0 8px;color:var(--dim);text-decoration:none;font-size:13px;font-weight:600}nav a.on{color:var(--rani)}
+.money{display:grid;gap:10px;margin-top:6px}
+.money label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.money .field{width:136px;text-align:right;flex:none}
+.hint{display:flex;justify-content:flex-end;margin-top:-6px}
+.rate{border-radius:20px;background:var(--soft);padding:16px 18px;margin-top:14px}.rate b{display:block;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.big{font-size:64px;line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--rani);margin:20px 0 8px}
+.lane{height:12px;border-radius:4px;background:var(--rani);margin-top:7px;min-width:4px}
+.empty{padding:32px 0 20px}.empty b{display:block;font-size:24px;line-height:1.2;font-weight:800;margin-bottom:8px}.empty .main{margin-top:22px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:620px;max-height:92%;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0}
+dialog::backdrop{background:#1a101699}
+dialog form{display:grid;gap:14px;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px)}
+dialog h3{font-size:24px;line-height:1.15;font-weight:800;margin:0;overflow-wrap:anywhere}
+dialog label{display:grid;gap:6px;font-size:15px;font-weight:600;color:var(--dim)}dialog .field{color:var(--ink);font-weight:400}
+.ev{display:grid;grid-template-columns:1fr 148px 44px;gap:8px;align-items:center}.ev .field{padding:0 12px}.ev button{height:44px;display:grid;place-items:center;color:var(--dim)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 90px);max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:6px 6px 6px 18px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+.toast[hidden]{display:none}.toast button{min-height:44px;padding:0 14px;font-weight:800;flex:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="bottom"></div>
+<dialog id="sheet"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const sum = (a, f) => a.reduce((t, x) => t + (f(x) || 0), 0);
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const hrs = n => +n.toFixed(2) + ' h';
+const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+const day = s => { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(y !== new Date().getFullYear() && { year: 'numeric' }) }).replace(/ /g, '\u00a0'); };
+const icon = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${{
+  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 5l-7 7 7 7"/>',
+  shoots: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.500 3v4"/>',
+  gear: '<path d="M4 8.500h3.500L9 6h6l1.500 2.500H20V19H4z"/><circle cx="12" cy="13.500" r="3.200"/>',
+  money: '<path d="M5 20V12M12 20V5M19 20v-6"/>' }[n]}</svg>`;
+const CATS = ['Cameras', 'Lenses', 'Audio', 'Lighting', 'Support', 'Power and cards', 'Other'];
+
+/* ---------- saving: kept twice on the phone, in localStorage and IndexedDB ---------- */
+const KEY = 'kit-check', fresh = () => ({ v: 1, t: 0, gear: [], kits: [], shoots: [], backup: 0 });
+const valid = s => s && Array.isArray(s.gear) && Array.isArray(s.kits) && Array.isArray(s.shoots);
+let S = fresh();
+const idb = () => new Promise((ok, no) => { const r = indexedDB.open(KEY, 1); r.onupgradeneeded = () => r.result.createObjectStore('s'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+async function idbSet(text) { const d = await idb(); d.transaction('s', 'readwrite').objectStore('s').put(text, 'state'); d.close(); }
+async function idbGet() { const d = await idb(); return new Promise((ok, no) => { const r = d.transaction('s').objectStore('s').get('state'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }).finally(() => d.close()); }
+const parse = t => { try { const s = JSON.parse(t); return valid(s) ? s : null; } catch { return null; } };
+let asked = false;
+function save() {
+  if ($('toast').querySelector('button')) $('toast').hidden = true; // an old Undo must never wipe newer edits
+  S.t = Date.now();
+  const text = JSON.stringify(S); let ok = true;
+  try { localStorage.setItem(KEY, text); } catch { ok = false; }
+  idbSet(text).catch(() => { if (!ok) toast('Could not save. Your phone may be out of space.'); });
+  if (cfg) { setNote('wait'); syncSoon(); }
+  if (!asked) { asked = true; navigator.storage?.persist?.().catch(() => {}); }
+}
+async function load() {
+  let a = null, b = null;
+  try { a = parse(localStorage.getItem(KEY)); } catch {}
+  try { b = parse(await idbGet()); } catch {}
+  S = (a && b ? (b.t > a.t ? b : a) : a || b) || fresh();
+}
+
+/* ---------- online copy: data.json in your own private GitHub repository ----------
+   The phone copy always comes first. When there is signal, changes go up and changes from
+   another device come down. The token stays on this phone: it is never in backups or data.json. */
+const CFG = 'kit-check-sync', FILE = 'data.json';
+let cfg = null, note = '', noteText = '', busy = false, again = false, timer;
+try { cfg = JSON.parse(localStorage.getItem(CFG)); } catch {}
+const keep = () => { try { cfg ? localStorage.setItem(CFG, JSON.stringify(cfg)) : localStorage.removeItem(CFG); } catch {} };
+const core = s => JSON.stringify({ gear: s.gear, kits: s.kits, shoots: s.shoots });
+const b64 = t => { let o = ''; for (const c of new TextEncoder().encode(t)) o += String.fromCharCode(c); return btoa(o); };
+const unb64 = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const isObj = x => x && typeof x === 'object' && !Array.isArray(x), keyOf = x => x?.id ?? x?.g;
+/* b = what both sides last agreed on, l = this phone, r = online */
+function merge(b, l, r) {
+  if (same(l, r) || same(r, b)) return l === undefined && b === undefined ? r : l;
+  if (same(l, b)) return r;
+  if (l === undefined) return r; if (r === undefined) return l;   // edited beats deleted
+  if (Array.isArray(l) && Array.isArray(r) && [...l, ...r].every(keyOf)) {
+    const f = (a, k) => a?.find?.(x => keyOf(x) === k);
+    return [...new Set([...r, ...l].map(keyOf))].map(k => merge(f(b, k), f(l, k), f(r, k))).filter(x => x !== undefined);
+  }
+  if (isObj(l) && isObj(r)) { const o = {}; for (const k of new Set([...Object.keys(l), ...Object.keys(r)])) { const v = merge(b?.[k], l[k], r[k]); if (v !== undefined) o[k] = v; } return o; }
+  return l;
+}
+async function gh(c, path, opt = {}) {
+  const res = await fetch('https://api.github.com/repos/' + c.repo + path, { cache: 'no-store', ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + c.token } });
+  return { status: res.status, body: await res.json().catch(() => ({})) };
+}
+const fail = m => Object.assign(new Error(m), { shown: true });
+const editing = () => sheet.open || /INPUT|SELECT/.test(document.activeElement?.tagName);
+function setNote(n, t = '') { if (n === note && t === noteText) return; const bad = (n === 'bad') !== (note === 'bad'); note = n; noteText = t; const el = $('online'); if (el) el.innerHTML = onlineNote(); else if (bad && !editing()) draw(); }
+const syncSoon = (ms = 4000) => { clearTimeout(timer); timer = setTimeout(sync, ms); };
+async function sync() {
+  if (!cfg) return; if (busy) { again = true; return; }
+  busy = true; clearTimeout(timer); const c = cfg;
+  try {
+    for (let i = 0; ; i++) {
+      const g = await gh(c, '/contents/' + FILE);
+      if (cfg !== c) return;
+      if (g.status === 401) throw fail('GitHub no longer accepts your token. Connect again with a new one.');
+      if (g.status === 200 && !c.seen.includes(g.body.sha)) {
+        const far = parse(unb64(g.body.content || ''));
+        if (!far) throw fail('data.json in your repository could not be read, so nothing was changed.');
+        if (editing()) { syncSoon(3000); return; }
+        const m = merge(c.base ? JSON.parse(c.base) : undefined, JSON.parse(core(S)), JSON.parse(core(far)));
+        c.base = core(far); c.sha = g.body.sha; c.seen = [...c.seen, c.sha].slice(-40); keep();
+        if (core(S) !== JSON.stringify(m)) { Object.assign(S, m); S.first ||= Date.now(); order = {}; save(); draw(); }
+      } else if (g.status !== 200 && g.status !== 404) throw fail(`GitHub answered with error ${g.status}. It will try again.`);
+      const now = core(S); if (now === c.base) break;
+      const p = await gh(c, '/contents/' + FILE, { method: 'PUT', body: JSON.stringify({ message: `${plural(S.shoots.length, 'shoot')}, ${S.gear.length} gear`, content: b64(JSON.stringify({ app: 'kit-check', v: 1, savedAt: new Date().toISOString(), ...JSON.parse(now) }, null, 1)), ...(g.status === 200 && { sha: c.sha }) }) });
+      if (cfg !== c) return;
+      if (p.status === 200 || p.status === 201) { c.base = now; c.sha = p.body.content.sha; c.seen = [...c.seen, c.sha].slice(-40); keep(); break; }
+      if (p.status === 401) throw fail('GitHub no longer accepts your token. Connect again with a new one.');
+      if (p.status === 403 || p.status === 404) throw fail('Your token can read but not save. It needs Contents set to Read and write for this repository.');
+      if (![409, 422].includes(p.status)) throw fail(`GitHub answered with error ${p.status}. It will try again.`);
+      if (i > 1) { syncSoon(20000); return; }   // someone else saved a moment ago: look again shortly
+    }
+    c.at = Date.now(); keep(); setNote(core(S) === c.base ? 'ok' : 'wait'); if (core(S) !== c.base) syncSoon();
+  } catch (e) { if (cfg === c) e.shown ? setNote('bad', e.message) : setNote('wait'); }
+  finally { busy = false; if (again) { again = false; syncSoon(500); } }
+}
+const clock = t => new Date(t).toLocaleString('en-US', { ...(new Date(t).toDateString() !== new Date().toDateString() && { month: 'short', day: 'numeric' }), hour: 'numeric', minute: '2-digit' });
+const onlineNote = () => note === 'bad' ? `<span style="display:block;background:var(--gold);color:var(--ongold);border-radius:14px;padding:12px 14px;font-weight:600">${esc(noteText)}</span>`
+  : `<span class="dim">${note === 'wait' || !cfg.at ? 'Saved on this phone. Goes online when there\'s signal.' + (cfg.at ? ` Last saved ${clock(cfg.at)}.` : '') : `Saved to GitHub ${clock(cfg.at)}.`}</span>`;
+function connectSheet() {
+  const me = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '';
+  open(`<h3>Save to GitHub</h3><p class="dim small">Use a private repository made only for this data, not the one holding the app.</p>
+    <label>Private repository<input class="field" name="repo" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you/kit-check-data" value="${esc(cfg?.repo || (me ? me + '/kit-check-data' : ''))}"></label>
+    <label>Access token<input class="field" name="token" type="password" required autocomplete="off" placeholder="github_pat_..."></label>
+    <p class="small"><a style="color:var(--rani);font-weight:600" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Kit+Check&description=Saves+Kit+Check+data&contents=write&expires_in=366">Create a token</a> <span class="dim">Choose "Only select repositories" and pick that one.</span></p>
+    <p id="cErr" class="small" role="alert" style="font-weight:600" hidden></p><button class="main">Connect</button>${cancel}`, f => {
+    const btn = f.querySelector('.main'), err = t => { $('cErr').hidden = false; $('cErr').textContent = t; btn.disabled = false; btn.textContent = 'Connect'; };
+    const repo = f.repo.value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/(\.git)?\/*$/, ''), token = f.token.value.trim();
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { err('Write the repository as name/repository.'); return false; }
+    if (!/^[\x21-\x7e]+$/.test(token)) { err('That does not look like a token.'); return false; }
+    btn.disabled = true; btn.textContent = 'Checking';
+    gh({ repo, token }, '').then(({ status, body }) => {
+      if (status === 401) return err('GitHub did not accept that token.');
+      if (status !== 200) return err('That token can\'t see this repository. Check the name, and that the token was given access to it.');
+      if (!body.private) return err('That repository is public, so anyone could see your clients and pay. Make it private first.');
+      const keepOld = cfg?.repo === repo ? cfg : { base: null, sha: null, seen: [], at: 0 };
+      cfg = { ...keepOld, repo, token }; keep(); note = 'wait'; noteText = ''; sheet.close(); document.activeElement?.blur?.(); draw(); sync();
+    }, () => err('Could not reach GitHub. Check your connection.'));
+    return false;
+  });
+}
+addEventListener('online', () => syncSoon(300));
+document.addEventListener('visibilitychange', () => { if (cfg && (!document.hidden || core(S) !== cfg.base)) sync(); });
+
+/* ---------- lookups ---------- */
+const G = id => S.gear.find(g => g.id === id);
+const nm = l => G(l.g)?.name ?? l.name ?? 'Removed item';
+const shoot = id => S.shoots.find(s => s.id === id);
+const units = ls => sum(ls, l => l.n), backs = ls => sum(ls, l => l.back);
+const catOf = l => CATS.indexOf(G(l.g)?.cat ?? 'Other');
+const sorted = ls => [...ls].sort((a, b) => catOf(a) - catOf(b) || nm(a).localeCompare(nm(b)));
+const lost = () => S.shoots.flatMap(s => s.events.filter(e => e.st === 'home').flatMap(e => e.lines.filter(l => l.back < l.n).map(l => ({ s, e, l, n: l.n - l.back }))));
+const lostN = g => sum(lost().filter(x => x.l.g === g), x => x.n);
+const outAt = (g, not) => { for (const s of S.shoots) for (const e of s.events) if (e.st === 'out' && e.id !== not && e.lines.some(l => l.g === g && l.back < l.n)) return s.events.length > 1 ? e.name : s.name; };
+const start = s => s.events.map(e => e.date).filter(Boolean).sort()[0] || '';
+const shootH = s => sum(s.events, e => e.h), allH = s => shootH(s) + (s.edit || 0);
+const evName = (s, e) => s.events.length > 1 ? s.name + ', ' + e.name : s.name;
+
+/* ---------- typing gear in: "Sony FX3, 6 batteries" ---------- */
+function readGear(text) {
+  return text.split(/[\n,;]+/).map(t => t.trim()).filter(Boolean).map(t => {
+    const m = t.match(/^(\d{1,2})\s*([x×])?\s+(\D.*)$/i);
+    const count = m && +m[1] > 0 && (m[2] || +m[1] <= 12) && !/^(tb|gb|mm|cm|ft|m|w|k|in|inch|stop)\b/i.test(m[3]);
+    const name = (count ? m[3] : t).slice(0, 80);
+    return { name: name[0].toUpperCase() + name.slice(1), qty: count ? +m[1] : 1, cat: guess(name) };
+  });
+}
+function guess(n) {
+  const t = [['Power and cards', /batter|charger|\bcards?\b|cfexpress|\bsd\b|ssd|v-?mount|power|np-f|hard drive|reader/i],
+    ['Audio', /\bmics?\b|microphone|\blavs?\b|lavalier|rode|recorder|zoom h|tascam|\bdji mic|audio|wireless go|boom/i],
+    ['Lighting', /light|flash|strobe|godox|aputure|amaran|softbox|\bled\b|nanlite|reflector|trigger|diffus/i],
+    ['Support', /tripod|monopod|gimbal|ronin|\brs ?[2-5]\b|cage|slider|stand|clamp|strap|\bplate\b|rig|head\b/i],
+    ['Lenses', /lens|\d+\s?mm|\d+-\d+|f\/?\d|\bgm\b|sigma|tamron|\bnd\b|filter|\bg master/i],
+    ['Cameras', /camera|\bfx\d|\ba7|\ba9|\ba1\b|zv-|canon|nikon|sony|fuji|drone|mavic|dji (air|mini)|gopro|insta360|osmo|monitor|body/i]];
+  return t.find(([, r]) => r.test(n))?.[0] ?? 'Other';
+}
+function addGear(text) {
+  const made = [], had = [];
+  for (const g of readGear(text)) {
+    const old = S.gear.find(x => x.name.toLowerCase() === g.name.toLowerCase());
+    old ? had.push(old) : (S.gear.push({ id: uid(), ...g }), made.push(S.gear.at(-1)));
+  }
+  return { made, had };
+}
+
+/* ---------- screens ---------- */
+let q = '', year = null, tab = {}, order = {}, route = '';
+const at = () => location.hash.slice(1) || 'shoots';
+const go = h => { location.hash = h; };
+const head = (t, right = '') => `<div class="top"><h1>${esc(t)}</h1>${right}</div>`;
+const backLink = (h, t) => `<a class="link" style="text-decoration:none;margin-left:-5px" href="#${h}">${icon('back')}${t}</a>`;
+const bar = ls => `<div class="bar">${ls.map(l => `<i style="flex-grow:${l.n};--w:${l.back / l.n * 100}%"></i>`).join('')}</div>`;
+const step = (a, id, label, n) => `<div class="step"><button data-a="${a}" data-id="${id}" data-d="-1" aria-label="Fewer ${esc(label)}">${icon('minus', 18)}</button><span class="num">${n}</span><button data-a="${a}" data-id="${id}" data-d="1" aria-label="More ${esc(label)}">${icon('plus', 18)}</button></div>`;
+
+function draw() {
+  const r = at(), moved = r !== route;
+  if (moved) { q = ''; order = {}; route = r; }
+  const [k, a, b] = r.split('-');
+  const view = k === 's' && shoot(a) ? vShoot(shoot(a)) : k === 'p' && shoot(a)?.events.some(e => e.id === b) ? vPick(shoot(a), shoot(a).events.find(e => e.id === b))
+    : k === 'k' && S.kits.some(x => x.id === a) ? vPick(null, null, S.kits.find(x => x.id === a)) : k === 'gear' ? vGear() : k === 'money' ? vMoney() : vShoots();
+  $('app').innerHTML = view.html;
+  $('bottom').innerHTML = view.foot ? `<div class="foot"><div>${view.foot}</div></div>`
+    : `<nav aria-label="Main"><div>${[['shoots', 'Shoots'], ['gear', 'Gear'], ['money', 'Money']].map(([h, t]) => `<a href="#${h}" class="${(['gear', 'money'].includes(k) ? k : 'shoots') === h ? 'on' : ''}">${icon(h, 24)}${t}</a>`).join('')}</div></nav>`;
+  if (moved) scrollTo(0, 0);
+}
+
+function installNote() {
+  const ios = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (!ios || navigator.standalone) return '';
+  return `<div class="gold" style="padding-bottom:16px"><h2>Install this first</h2><p style="margin-top:6px">Tap Share, then Add to Home Screen, and open Kit Check from there. Gear you add here in Safari won't move across.</p></div>`;
+}
+
+function vShoots() {
+  const miss = lost(), out = [], next = [], past = [];
+  for (const s of S.shoots) {
+    const o = s.events.filter(e => e.st === 'out');
+    if (o.length) o.forEach(e => out.push([s, e])); else (s.events.every(e => e.st === 'home') ? past : next).push(s);
+  }
+  next.sort((a, b) => start(a).localeCompare(start(b))); past.sort((a, b) => start(b).localeCompare(start(a)));
+  const row = s => { const done = s.events.filter(e => e.st === 'home').length, n = s.events.length, over = done === n;
+    const state = over ? (allH(s) ? hrs(allH(s)) : 'Add hours') : n > 1 ? `${done} of ${n} events done` : units(s.events[0].lines) ? plural(units(s.events[0].lines), 'item') + ' packed' : 'No gear yet';
+    return `<li><a class="row" href="#s-${s.id}" style="color:inherit;text-decoration:none"><span class="grow"><b>${esc(s.name)}</b><span class="dim small">${day(start(s))}${start(s) ? ' · ' : ''}${state}</span></span><span class="end num" style="font-weight:600">${s.pay ? money(s.pay) : over ? '<span class="dim small">Add pay</span>' : ''}</span></a></li>`; };
+  const stale = !cfg && S.gear.length && S.shoots.length && Date.now() - (S.backup || +(S.first || Date.now())) > 14 * 864e5;
+  let h = head('Shoots', S.gear.length ? `<button class="add" data-a="newShoot" aria-label="New shoot">${icon('plus', 24)}</button>` : '') + installNote();
+  if (cfg && note === 'bad') h += `<button class="row" data-a="connect" style="margin-bottom:14px"><span class="grow small" id="online">${onlineNote()}</span></button>`;
+  if (miss.length) h += `<section class="gold"><h2>${plural(sum(miss, x => x.n), 'item')} not back</h2><ul>${miss.map(x => `<li class="row"><button class="grow" data-a="lostItem" data-id="${x.s.id}-${x.e.id}-${x.l.g}"><b>${x.n > 1 ? x.n + ' × ' : ''}${esc(nm(x.l))}</b><span class="small">${esc(evName(x.s, x.e))}, ${day(x.e.date)}</span></button><button class="btn" data-a="found" data-id="${x.s.id}-${x.e.id}-${x.l.g}">Found</button></li>`).join('')}</ul></section>`;
+  h += out.map(([s, e]) => `<button class="now" data-a="openEvent" data-id="${s.id}-${e.id}"><strong>${esc(evName(s, e))}</strong>${bar(sorted(e.lines))}<p style="margin-top:12px;font-weight:600">${backs(e.lines) ? `${backs(e.lines)} of ${units(e.lines)} back` : `${plural(units(e.lines), 'item')} out. Check them back in`}</p></button>`).join('');
+  if (!S.gear.length) h += `<div class="empty"><b>Start with your gear</b><p class="dim">List what you own once. After that, every shoot is a few taps.</p><button class="main" data-a="goGear">Add my gear</button></div>`;
+  else if (!S.shoots.length) h += `<div class="empty"><b>No shoots yet</b><p class="dim">Add one, pick the gear you're taking, and check it back in when you're home.</p><button class="main" data-a="newShoot">New shoot</button></div>`;
+  if (next.length) h += `<h2>Coming up</h2><ul>${next.map(row).join('')}</ul>`;
+  if (past.length) h += `<h2>Done</h2><ul>${past.map(row).join('')}</ul>`;
+  if (stale) h += `<button class="link" style="margin-top:18px" data-a="backup">Time for a backup</button>`;
+  return { html: h };
+}
+
+const quick = ph => `<form class="quick" data-f="quick"><input class="field" id="q" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="${ph}" aria-label="${ph}" value="${esc(q)}"><button>Add</button></form>`;
+const group = (list, row) => CATS.map(c => [c, list.filter(g => g.cat === c).sort((a, b) => a.name.localeCompare(b.name))]).filter(x => x[1].length).map(([c, l]) => `<h2>${c}</h2><ul>${l.map(row).join('')}</ul>`).join('');
+const matching = () => { const t = q.trim().toLowerCase(); return t ? S.gear.filter(g => g.name.toLowerCase().includes(t)) : S.gear; };
+
+function vGear() {
+  const kits = `<h2>Kits</h2><div class="chips">${S.kits.map(k => `<button class="chip" data-a="openKit" data-id="${k.id}">${esc(k.name)}</button>`).join('')}<button class="chip" style="color:var(--rani)" data-a="newKit">${icon('plus', 18)}New kit</button></div>`;
+  const list = gearList();
+  return { html: head('Gear') + installNote() + quick(S.gear.length ? 'Find or add gear' : 'Sony FX3, 6 batteries, 4 cards') +
+    (S.gear.length ? `<div id="kits">${kits}</div>` : `<div class="empty"><b>What's in your bag?</b><p class="dim">Type one thing, or several with commas between them. Start with a number if you own more than one.</p></div>`) + `<div id="list">${list}</div>` +
+    (cfg ? `<h2 style="margin-top:44px">Online copy</h2><p class="small" id="online">${onlineNote()}</p><div style="display:flex;flex-wrap:wrap;gap:0 24px"><button class="link" data-a="syncNow">Save now</button><button class="link" data-a="connect">Change token</button><button class="link" data-a="disconnect">Disconnect</button></div>`
+      : `<h2 style="margin-top:44px">Online copy</h2><p class="dim small">Off. Everything is saved only on this phone.</p><button class="link" data-a="connect">Save to my private GitHub</button>`) +
+    `<h2 style="margin-top:20px">Backup file</h2>${S.backup ? `<p class="dim small">Last made ${day(new Date(S.backup).toLocaleDateString('sv'))}.</p>` : ''}<div style="display:flex;gap:24px">${S.gear.length ? '<button class="link" data-a="backup">Make a file</button>' : ''}<button class="link" data-a="restore">Restore</button></div>` };
+}
+function gearList() {
+  const l = matching();
+  if (!l.length && q) return `<p class="dim" style="padding:22px 0">Not on your list yet. Tap Add.</p>`;
+  return group(l, g => { const m = lostN(g.id), o = outAt(g.id);
+    return `<li><button class="row" data-a="editGear" data-id="${g.id}"><span class="grow"><b>${esc(g.name)}</b>${m ? `<span class="small" style="background:var(--gold);color:var(--ongold);padding:1px 8px;border-radius:6px;font-weight:600">${m} missing</span>` : o ? `<span class="dim small">Out at ${esc(o)}</span>` : ''}</span><span class="end dim num">${g.qty > 1 ? '× ' + g.qty : ''}</span></button></li>`; });
+}
+
+/* choosing gear, for a shoot or for a kit */
+let target = null;
+function vPick(s, e, kit) {
+  target = kit || e;
+  const n = units(target.lines);
+  return { html: (kit ? `<div class="top" style="margin-bottom:6px">${backLink('gear', 'Gear')}<button class="link" data-a="delKit" data-id="${kit.id}">Delete</button></div>` : backLink('s-' + s.id, esc(s.events.length > 1 ? e.name : s.name))) +
+    `<div class="top" style="margin-top:4px"><h1>${kit ? esc(kit.name) : 'What are you taking?'}</h1>${kit ? `<button class="link" data-a="nameKit" data-id="${kit.id}">Rename</button>` : ''}</div>` + quick('Find or add gear') +
+    (!kit && S.kits.length ? `<div class="chips" style="margin-top:12px">${S.kits.map(k => { const on = k.lines.length && kitOn(k); return `<button class="chip ${on ? 'on' : ''}" aria-pressed="${!!on}" data-a="useKit" data-id="${k.id}">${on ? icon('check', 18) : ''}${esc(k.name)}</button>`; }).join('')}</div>` : '') +
+    `<div id="list">${pickList()}</div>` + (!kit && n ? `<button class="link" style="margin-top:18px" data-a="saveKit">Save this selection as a kit</button>` : ''),
+    foot: `<button class="main" data-a="pickDone" data-id="${kit ? 'gear' : 's-' + s.id}">${n ? 'Done, ' + plural(n, 'item') : 'Done'}</button>` };
+}
+function pickList() {
+  const l = matching();
+  if (!l.length) return `<p class="dim" style="padding:22px 0">${q ? 'Not on your list yet. Tap Add to add it and take it.' : 'Type your gear above to add it.'}</p>`;
+  return group(l, g => { const x = target.lines.find(y => y.g === g.id), m = lostN(g.id), o = target.st && outAt(g.id, target.id);
+    return `<li class="row ${x ? 'on' : ''}" style="padding:0"><button class="pick" data-a="pick" data-id="${g.id}" aria-pressed="${!!x}"><span class="tick">${icon('check', 18)}</span><span class="grow"><b>${esc(g.name)}</b>${m ? `<span class="small" style="font-weight:600">${m} missing</span>` : o ? `<span class="dim small">Still out at ${esc(o)}</span>` : ''}</span></button>${x && g.qty > 1 ? step('pickN', g.id, g.name, x.n) : g.qty > 1 ? `<span class="dim num">× ${g.qty}</span>` : ''}</li>`; });
+}
+
+function vShoot(s) {
+  const cur = s.events.find(e => e.id === tab[s.id]) || s.events.find(e => e.st === 'out') || s.events.find(e => e.st === 'plan') || s.events.at(-1);
+  tab[s.id] = cur.id;
+  const many = s.events.length > 1, n = units(cur.lines), b = backs(cur.lines), i = s.events.indexOf(cur), prev = s.events.slice(0, i).reverse().find(e => e.lines.length);
+  let h = `<div class="top" style="margin-bottom:4px">${backLink('shoots', 'Shoots')}<button class="link" data-a="editShoot" data-id="${s.id}">Edit</button></div>${head(s.name)}`;
+  if (many) h += `<div class="chips" style="margin-bottom:14px">${s.events.map(e => `<button class="chip ${e === cur ? 'on' : ''} ${e.st === 'home' && backs(e.lines) < units(e.lines) ? 'miss' : ''}" aria-pressed="${e === cur}" data-a="tab" data-id="${s.id}-${e.id}">${e.st === 'home' ? icon('check', 18) : ''}${esc(e.name)}</button>`).join('')}</div>`;
+  let foot = '';
+  const id = s.id + '-' + cur.id, pickBtn = t => `<button class="link" data-a="choose" data-id="${id}">${t}</button>`;
+  if (cur.date && cur.st === 'plan') h += `<p class="dim">${day(cur.date)}</p>`;
+  if (cur.st === 'plan') {
+    if (!n) {
+      h += `<div class="empty" style="padding-top:18px"><b>What are you taking${many ? ' to ' + esc(cur.name) : ''}?</b>` +
+        (S.kits.length || prev ? `<div class="chips wrap" style="margin-top:14px">${prev ? `<button class="chip" data-a="same" data-id="${id}">Same as ${esc(prev.name)}</button>` : ''}${S.kits.map(k => `<button class="chip" data-a="kitTo" data-id="${id}-${k.id}">${esc(k.name)}</button>`).join('')}</div>` : '') + `</div>`;
+      foot = `<button class="main" data-a="choose" data-id="${id}">Choose gear</button>`;
+    } else {
+      h += `<div class="top" style="align-items:center;margin:8px 0 0"><p class="count" style="margin:0">${plural(n, 'item')}</p>${pickBtn('Change')}</div><ul>${sorted(cur.lines).map(l => `<li class="row" style="min-height:48px"><span class="grow">${esc(nm(l))}</span><span class="dim num">${l.n > 1 ? '× ' + l.n : ''}</span></li>`).join('')}</ul>`;
+      foot = `<button class="main" data-a="leave" data-id="${id}">Heading out with ${plural(n, 'item')}</button>`;
+    }
+  } else if (cur.st === 'out') {
+    const ids = order[cur.id] ||= sorted(cur.lines).sort((x, y) => (x.back >= x.n) - (y.back >= y.n)).map(l => l.g);
+    const ls = [...cur.lines].sort((x, y) => (ids.indexOf(x.g) + 1 || 999) - (ids.indexOf(y.g) + 1 || 999));
+    h += `<div class="top" style="align-items:center;margin:4px 0 6px"><p class="count" style="margin:0">${b} of ${n} back home</p>${pickBtn('Change')}</div><div class="prog">${bar(ls)}</div><ul>` +
+      ls.map(l => `<li class="row ${l.back >= l.n ? 'on' : l.back ? 'part' : ''}" style="padding:0"><button class="pick" data-a="tick" data-id="${id}-${l.g}" aria-pressed="${l.back >= l.n}"><span class="tick">${icon(l.back && l.back < l.n ? 'minus' : 'check', 18)}</span><b>${esc(nm(l))}</b></button>${l.n > 1 ? step('tickN', id + '-' + l.g, nm(l), l.back + '/' + l.n) : ''}</li>`).join('') + `</ul>`;
+    foot = b >= n ? `<button class="main" data-a="home" data-id="${id}">Everything's home</button>` : `<button class="main ${b ? 'quiet' : 'soft'}" data-a="home" data-id="${id}">${b ? `Finish with ${n - b} missing` : `Tap each item as you unpack`}</button>`;
+  } else {
+    const miss = cur.lines.filter(l => l.back < l.n);
+    h += miss.length ? `<section class="gold" style="margin-top:6px"><h2>${plural(n - b, 'item')} not back</h2><ul>${miss.map(l => `<li class="row"><b class="grow">${l.n - l.back > 1 ? l.n - l.back + ' × ' : ''}${esc(nm(l))}</b><button class="btn" data-a="found" data-id="${id}-${l.g}">Found</button></li>`).join('')}</ul></section>` : `<p class="count" style="margin-top:8px">${n > 1 ? `All ${n} items came home` : n ? 'It came home' : 'No gear taken'}</p>`;
+    h += `<button class="link" data-a="reopen" data-id="${id}">Check again</button>`;
+  }
+  /* pay and hours */
+  const T = allH(s), doorH = e => e.st === 'home' && !e.h && e.outAt && e.homeAt ? Math.round((e.homeAt - e.outAt) / 18e5) / 2 : 0;
+  h += `<h2 style="margin-top:36px">Pay and hours</h2><div class="money"><label>Paid<input class="field num" id="pay" inputmode="decimal" autocomplete="off" placeholder="$0" data-v="pay" data-id="${s.id}" value="${s.pay ? '$' + s.pay.toLocaleString('en-US') : ''}"></label>` +
+    s.events.map(e => { const d = doorH(e); return `<label>${many ? esc(e.name) : 'Shooting'} hours<input class="field num" id="h-${e.id}" inputmode="decimal" autocomplete="off" placeholder="0" data-v="h" data-id="${s.id}-${e.id}" value="${e.h || ''}"></label>${d >= .5 && d <= 24 ? `<div class="hint"><button class="link" data-a="useH" data-id="${s.id}-${e.id}" data-d="${d}">Out for ${hrs(d)}. Use that</button></div>` : ''}`; }).join('') +
+    `<label>Editing hours<input class="field num" id="edit" inputmode="decimal" autocomplete="off" placeholder="0" data-v="edit" data-id="${s.id}" value="${s.edit || ''}"></label></div><div id="rate">${rate(s)}</div>`;
+  return { html: h, foot };
+}
+function rate(s) {
+  const T = allH(s); if (!s.pay || !T) return '';
+  const sh = shootH(s);
+  return `<div class="rate"><b class="num">${money(s.pay / T)} an hour</b><span class="dim">${s.edit && sh ? `Over ${hrs(T)}. It looks like ${money(s.pay / sh)} before editing.` : `Over ${hrs(T)}.`}</span></div>`;
+}
+
+function vMoney() {
+  const years = [...new Set(S.shoots.map(s => start(s).slice(0, 4)).filter(Boolean))].sort().reverse();
+  if (year && year !== 'all' && !years.includes(year)) year = null;
+  const y = year ?? (years.includes(today().slice(0, 4)) ? today().slice(0, 4) : years[0] ?? 'all');
+  const l = S.shoots.filter(s => (y === 'all' || start(s).startsWith(y)) && (s.pay || allH(s)));
+  if (!l.length && years.length < 2) return { html: head('Money') + `<div class="empty"><b>Nothing logged yet</b><p class="dim">Add what you were paid and the hours you worked to any shoot, and your real hourly rate shows up here.</p></div>` };
+  const full = l.filter(s => s.pay && allH(s)), r = s => s.pay / allH(s), best = Math.max(1, ...full.map(r));
+  const pay = sum(l, s => s.pay), sh = sum(l, shootH), ed = sum(l, s => s.edit);
+  const ranked = [...full.sort((a, b) => r(b) - r(a)), ...l.filter(s => !(s.pay && allH(s)))];
+  return { html: head('Money') + (years.length > 1 ? `<div class="chips">${[...years, 'all'].map(v => `<button class="chip ${v === y ? 'on' : ''}" aria-pressed="${v === y}" data-a="year" data-id="${v}">${v === 'all' ? 'All' : v}</button>`).join('')}</div>` : '') +
+    (full.length ? `<p class="big num">${money(sum(full, s => s.pay) / sum(full, allH))}</p><p style="font-size:20px;font-weight:700">an hour, editing included</p>` : '') +
+    `<div class="rate num" style="display:grid;gap:4px"><span style="font-weight:700;font-size:20px">${money(pay)} earned</span><span class="dim">${hrs(sh)} shooting, ${hrs(ed)} editing</span></div>` +
+    (l.length ? `<h2>Best paid per hour</h2><ul>${ranked.map(s => { const ok = s.pay && allH(s); return `<li><a class="row" href="#s-${s.id}" style="color:inherit;text-decoration:none;display:block"><span style="display:flex;justify-content:space-between;gap:12px"><b>${esc(s.name)}</b><b class="num" style="flex:none">${ok ? money(r(s)) + '/h' : `<span class="dim">${s.pay ? 'Add hours' : 'Add pay'}</span>`}</b></span>${ok ? `<div class="lane" style="width:${r(s) / best * 100}%"></div>` : ''}<span class="dim small num">${s.pay ? money(s.pay) : ''}${ok ? ' for ' : ''}${allH(s) ? hrs(allH(s)) : ''}</span></a></li>`; }).join('')}</ul>` : `<p class="dim" style="margin-top:20px">Nothing logged in ${esc(y)}.</p>`) };
+}
+
+/* ---------- sheets ---------- */
+const sheet = $('sheet');
+function open(html, submit) { sheet.innerHTML = `<form method="dialog">${html}</form>`; sheet.onsubmit = null; sheet.firstChild.onsubmit = e => { e.preventDefault(); if (submit(e.target, e.submitter) !== false) sheet.close(); }; if (!sheet.open) sheet.showModal(); }
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+const cancel = `<button type="button" class="link" style="justify-content:center" data-a="closeSheet">Cancel</button>`;
+const evRow = (n = '', d = '', id = '') => `<div class="ev" data-ev="${id}"><input class="field" aria-label="Event name" placeholder="Event" value="${esc(n)}"><input class="field" type="date" aria-label="Date" value="${esc(d)}"><button type="button" data-a="dropEv" aria-label="Remove event">${icon('x', 20)}</button></div>`;
+const COMMON = ['Mehndi', 'Haldi', 'Sangeet', 'Ceremony', 'Reception'];
+function shootSheet(s) {
+  const one = !s || s.events.length === 1;
+  open(`<h3>${s ? 'Edit shoot' : 'New shoot'}</h3><label>Name<input class="field" name="name" required maxlength="80" autocomplete="off" autocapitalize="words" placeholder="Priya and Arjun" value="${esc(s?.name)}"></label>
+    <label id="oneDate" ${one ? '' : 'hidden style="display:none"'}>Date<input class="field" type="date" name="date" value="${esc(s ? s.events[0].date : today())}"></label>
+    <div id="evs" style="display:grid;gap:8px">${one ? '' : s.events.map(e => evRow(e.name, e.date, e.id)).join('')}</div>
+    <div><p class="dim small" style="font-weight:600;margin-bottom:4px">${one ? 'More than one event? Tap to add them' : 'Add an event'}</p><div class="chips wrap">${[...COMMON, 'Other'].map(c => `<button type="button" class="chip" data-a="addEv" data-id="${c}">${c}</button>`).join('')}</div></div>
+    <button class="main">${s ? 'Save' : 'Create shoot'}</button>${s ? `<button type="button" class="link" style="justify-content:center" data-a="delShoot" data-id="${s.id}">Delete shoot</button>` : cancel}`, f => {
+    const rows = [...f.querySelectorAll('[data-ev]')].map(x => { const [n, d] = x.querySelectorAll('input'); return { id: x.dataset.ev, name: n.value.trim() || 'Event', date: d.value }; });
+    const mk = r => ({ id: uid(), name: r.name, date: r.date, st: 'plan', lines: [], h: 0 });
+    if (s) {
+      s.name = f.name.value.trim() || s.name;
+      const keep = s.events[0];
+      s.events = rows.length ? rows.map(r => { const e = s.events.find(x => x.id === r.id); return e ? Object.assign(e, { name: r.name, date: r.date }) : mk(r); }) : [Object.assign(keep, { date: f.date.value || keep.date })];
+      delete tab[s.id]; save(); draw();
+    } else {
+      const n = { id: uid(), name: f.name.value.trim(), pay: 0, edit: 0, events: (rows.length ? rows : [{ name: 'Shoot', date: f.date.value }]).map(mk) };
+      if (!n.name) return false;
+      S.first ||= Date.now(); S.shoots.push(n); save(); go('s-' + n.id);
+    }
+  });
+}
+function gearSheet(g) {
+  open(`<h3>${esc(g.name)}</h3><label>Name<input class="field" name="name" required maxlength="80" autocomplete="off" value="${esc(g.name)}"></label>
+    <label>Type<select class="field" name="cat">${CATS.map(c => `<option ${c === g.cat ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+    <label>How many you own<input class="field" name="qty" type="number" inputmode="numeric" min="1" max="999" required value="${g.qty}"></label>
+    <button class="main">Save</button><button type="button" class="link" style="justify-content:center" data-a="delGear" data-id="${g.id}">Remove from my gear</button>`, f => {
+    g.name = f.name.value.trim() || g.name; g.cat = f.cat.value; g.qty = Math.max(1, Math.round(+f.qty.value) || 1); save(); draw();
+  });
+}
+function nameSheet(title, value, done) { open(`<h3>${title}</h3><label>Name<input class="field" name="name" required maxlength="40" autocomplete="off" autocapitalize="sentences" placeholder="Wedding video" value="${esc(value)}"></label><button class="main">Save</button>${cancel}`, f => { const n = f.name.value.trim(); if (!n) return false; done(n); }); }
+
+/* ---------- undo ---------- */
+let tt;
+function toast(msg, before) {
+  const t = $('toast'); t.innerHTML = `<span>${esc(msg)}</span>${before ? '<button>Undo</button>' : ''}`; t.hidden = false;
+  if (before) t.querySelector('button').onclick = () => { S = JSON.parse(before); save(); t.hidden = true; order = {}; draw(); };
+  clearTimeout(tt); tt = setTimeout(() => t.hidden = true, before ? 7000 : 3500);
+}
+const change = (msg, fn) => { const b = JSON.stringify(S); fn(); save(); draw(); toast(msg, b); };
+
+/* ---------- what each tap does ---------- */
+const parts = id => { const [a, b, c] = id.split('-'), s = shoot(a), e = s?.events.find(x => x.id === b); return { s, e, l: e?.lines.find(x => x.g === c), k: S.kits.find(x => x.id === c) }; };
+const put = (t, g, n) => { const x = t.lines.find(l => l.g === g); if (n < 1) t.lines = t.lines.filter(l => l.g !== g); else if (x) { x.n = n; x.back = Math.min(x.back || 0, n); } else t.lines.push({ g, name: G(g)?.name, n, back: 0 }); };
+const usable = g => Math.max(0, g.qty - lostN(g.id));
+const kitOn = k => k.lines.every(l => target.lines.some(x => x.g === l.g && x.n >= Math.min(l.n, G(l.g) ? usable(G(l.g)) : 0)));
+const applyKit = (t, k) => k.lines.forEach(l => { const g = G(l.g); if (g) put(t, l.g, Math.max(t.lines.find(x => x.g === l.g)?.n || 0, Math.min(l.n, usable(g)))); });
+const A = {
+  goGear: () => go('gear'), newShoot: () => shootSheet(), editShoot: d => shootSheet(shoot(d.id)), closeSheet: () => sheet.close(),
+  addEv: d => { const box = $('evs'), one = $('oneDate'), ds = [...box.querySelectorAll('[type=date]')], last = ds.at(-1)?.value || sheet.querySelector('[name=date]').value;
+    const cur = at().startsWith('s-') && sheet.querySelector('h3').textContent === 'Edit shoot' && !ds.length ? shoot(at().split('-')[1])?.events[0] : null;
+    if (cur && (cur.lines.length || cur.h)) box.insertAdjacentHTML('beforeend', evRow(cur.name === 'Shoot' ? 'Day 1' : cur.name, last, cur.id));
+    one.hidden = true; one.style.display = 'none'; box.insertAdjacentHTML('beforeend', evRow(d.id === 'Other' ? '' : d.id, last)); if (d.id === 'Other') box.lastChild.querySelector('input').focus(); },
+  dropEv: (d, el) => { el.closest('.ev').remove(); if (!$('evs').children.length) { $('oneDate').hidden = false; $('oneDate').style.display = ''; } },
+  delShoot: d => { sheet.close(); go('shoots'); change('Shoot deleted', () => S.shoots = S.shoots.filter(s => s.id !== d.id)); },
+  openEvent: d => { const [a, b] = d.id.split('-'); tab[a] = b; go('s-' + a); },
+  tab: d => { const [a, b] = d.id.split('-'); tab[a] = b; draw(); },
+  choose: d => go('p-' + d.id),
+  same: d => { const { s, e } = parts(d.id), p = s.events.slice(0, s.events.indexOf(e)).reverse().find(x => x.lines.length); p.lines.forEach(l => { const g = G(l.g); if (g) put(e, l.g, Math.min(l.n, usable(g))); }); save(); draw(); },
+  kitTo: d => { const { e, k } = parts(d.id); applyKit(e, k); save(); draw(); },
+  leave: d => change('Have a good shoot', () => { const { e } = parts(d.id); e.st = 'out'; e.outAt = Date.now(); e.lines.forEach(l => { l.back = 0; l.name = nm(l); }); order = {}; scrollTo(0, 0); }),
+  tick: d => { const { l } = parts(d.id); l.back = l.back >= l.n ? 0 : l.n; save(); draw(); },
+  tickN: d => { const { l } = parts(d.id); l.back = Math.min(l.n, Math.max(0, l.back + +d.d)); save(); draw(); },
+  home: d => { const { e } = parts(d.id), m = units(e.lines) - backs(e.lines); if (m && !backs(e.lines)) return toast('Tick at least one item first'); change(m ? `${plural(m, 'item')} still missing` : 'All home', () => { e.st = 'home'; e.homeAt ||= Date.now(); scrollTo(0, 0); }); },
+  reopen: d => { const { e } = parts(d.id); order = {}; e.st = 'out'; save(); draw(); },
+  found: d => change('Back home', () => { const { l } = parts(d.id); l.back = l.n; }),
+  lostItem: d => { const { s, e, l } = parts(d.id), n = l.n - l.back; open(`<h3>${n > 1 ? n + ' × ' : ''}${esc(nm(l))}</h3><p class="dim">Not back since ${esc(evName(s, e))}, ${day(e.date)}.</p><button class="main">Found it</button><button type="button" class="link" style="justify-content:center" data-a="gone" data-id="${d.id}">It's gone. Take it off my gear</button>${cancel}`, () => { A.found(d); }); },
+  gone: d => { sheet.close(); change('Taken off your gear', () => { const { l } = parts(d.id), g = G(l.g), n = l.n - l.back; l.name = nm(l); l.back = l.n; if (g) { g.qty -= n; if (g.qty < 1) dropGear(g.id); } }); },
+  useH: d => { const { e } = parts(d.id); e.h = +d.d; save(); draw(); },
+  editGear: d => gearSheet(G(d.id)),
+  delGear: d => { sheet.close(); change('Removed from your gear', () => dropGear(d.id)); },
+  openKit: d => go('k-' + d.id),
+  newKit: () => nameSheet('New kit', '', n => { const k = { id: uid(), name: n, lines: [] }; S.kits.push(k); save(); go('k-' + k.id); }),
+  saveKit: () => { const ls = target.lines.map(l => ({ g: l.g, name: nm(l), n: l.n, back: 0 })); nameSheet('Save as a kit', '', n => { S.kits.push({ id: uid(), name: n, lines: ls }); save(); draw(); toast(`${n} saved`); }); },
+  nameKit: d => { const k = S.kits.find(x => x.id === d.id); nameSheet('Rename kit', k.name, n => { k.name = n; save(); draw(); }); },
+  delKit: d => { go('gear'); change('Kit deleted', () => S.kits = S.kits.filter(k => k.id !== d.id)); },
+  useKit: d => { const k = S.kits.find(x => x.id === d.id), on = kitOn(k); if (on) { k.lines.forEach(l => put(target, l.g, 0)); } else applyKit(target, k); save(); draw(); },
+  pick: d => { const g = G(d.id); put(target, g.id, target.lines.some(l => l.g === g.id) ? 0 : target.st ? usable(g) || 1 : g.qty); save(); const y = scrollY; draw(); scrollTo(0, y); },
+  pickN: d => { const g = G(d.id), x = target.lines.find(l => l.g === g.id); put(target, g.id, Math.min(g.qty, x.n + +d.d)); save(); draw(); },
+  pickDone: d => go(d.id),
+  year: d => { year = d.id; draw(); },
+  backup, restore: () => $('file').click(), connect: () => connectSheet(),
+  syncNow: () => { setNote('wait'); sync().then(() => toast(note === 'ok' ? 'Saved to GitHub' : note === 'bad' ? 'Not saved. See the note' : 'No signal yet. It will save later')); },
+  disconnect: () => open(`<h3>Stop saving online?</h3><p class="dim">Your data stays on this phone and in the repository. The token is removed from this phone.</p><button class="main">Disconnect</button>${cancel}`, () => { cfg = null; keep(); note = noteText = ''; draw(); }),
+};
+function dropGear(id) { const g = G(id); S.shoots.forEach(s => s.events.forEach(e => { if (e.st === 'plan') e.lines = e.lines.filter(l => l.g !== id); else e.lines.forEach(l => { if (l.g === id) l.name = g.name; }); })); S.kits.forEach(k => k.lines = k.lines.filter(l => l.g !== id)); S.gear = S.gear.filter(x => x.id !== id); }
+
+async function backup() {
+  const text = JSON.stringify({ app: 'kit-check', ...S }, null, 1), name = `kit-check-${today()}`;
+  const files = [new File([text], name + '.json', { type: 'application/json' }), new File([text], name + '.txt', { type: 'text/plain' })];
+  const f = files.find(x => { try { return navigator.canShare?.({ files: [x] }); } catch { return false; } });
+  if (f && navigator.maxTouchPoints) { try { await navigator.share({ files: [f] }); } catch (e) { if (e.name === 'AbortError') return; return dl(files[0]); } } else return dl(files[0]);
+  S.backup = Date.now(); save(); draw(); toast('Backed up');
+}
+function dl(f) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); S.backup = Date.now(); save(); draw(); toast('Backup file saved'); }
+$('file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const s = parse(await f.text()); if (!s) return toast("That isn't a Kit Check backup");
+  open(`<h3>Restore this backup?</h3><p class="dim">It has ${plural(s.gear.length, 'gear entry').replace('entrys', 'entries')} and ${plural(s.shoots.length, 'shoot')}. It replaces what's on this phone now.</p><button class="main">Restore</button>${cancel}`, () => { change('Restored', () => { delete s.app; S = { ...fresh(), ...s }; tab = {}; order = {}; }); });
+});
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset, b); });
+document.addEventListener('submit', e => {
+  if (e.target.dataset.f !== 'quick') return; e.preventDefault();
+  const text = $('q').value.trim(); if (!text) return;
+  const picking = /^[pk]-/.test(at()), { made, had } = addGear(text);
+  if (picking) [...made, ...had].forEach(g => put(target, g.id, g.qty));
+  q = ''; save(); draw(); $('q').focus();
+  if (!made.length) { if (!picking) toast(had.length === 1 ? `${had[0].name} is already on your list` : 'Those are already on your list'); }
+  else toast(`Added ${made.length === 1 ? (made[0].qty > 1 ? made[0].qty + ' × ' : '') + made[0].name : made.length + ' things'}`);
+});
+document.addEventListener('paste', e => { if (e.target.id !== 'q') return; const t = e.clipboardData.getData('text'); if (/\n/.test(t)) { e.preventDefault(); e.target.value = t.split(/\n+/).map(x => x.trim()).filter(Boolean).join(', '); } });
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { q = /[,;]/.test(e.target.value) ? '' : e.target.value; $('list').innerHTML = /^[pk]-/.test(at()) ? pickList() : gearList(); if ($('kits')) $('kits').hidden = !!q; return; }
+  const v = e.target.dataset.v; if (!v) return;
+  const { s, e: ev } = parts(e.target.dataset.id), n = Math.max(0, parseFloat(e.target.value.replace(/[^\d.]/g, '')) || 0);
+  if (v === 'h') ev.h = n; else s[v] = n;
+  save(); $('rate').innerHTML = rate(s);
+});
+document.addEventListener('change', e => { if (e.target.dataset.v === 'pay') { const p = parts(e.target.dataset.id).s.pay; e.target.value = p ? '$' + p.toLocaleString('en-US') : ''; } });
+addEventListener('hashchange', () => { if (sheet.open) sheet.close(); draw(); });
+addEventListener('storage', e => { if (e.key === KEY) { const s = parse(e.newValue); if (s) { S = s; draw(); } } });
+
+load().then(() => { if (cfg) note = core(S) === cfg.base ? 'ok' : 'wait'; draw(); sync(); });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
